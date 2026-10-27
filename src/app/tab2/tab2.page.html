@@ -1,0 +1,246 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Tasks</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Search -->
+  <ion-searchbar
+  placeholder="Search tasks..."
+  [(ngModel)]="searchText"
+  (ionInput)="filterTasks()">
+</ion-searchbar>
+
+  <!-- Filter -->
+  <ion-segment
+  [(ngModel)]="selectedFilter"
+  (ionChange)="filterTasks()">
+    <ion-segment-button value="All">
+      <ion-label>All</ion-label>
+    </ion-segment-button>
+
+    <ion-segment-button value="Pending">
+      <ion-label>Pending</ion-label>
+    </ion-segment-button>
+
+    <ion-segment-button value="Completed">
+      <ion-label>Completed</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- Pull to Refresh -->
+  <ion-refresher slot="fixed" (ionRefresh)="refreshTasks($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Task List -->
+  @if (tasks.length > 0) {
+
+    <ion-list>
+
+      @for (task of filteredTasks; track task.id) {
+
+        <ion-item-sliding>
+
+          <ion-item>
+
+            <ion-label>
+              <h2>{{ task.title }}</h2>
+
+              <p>{{ task.description }}</p>
+
+              <p>
+                {{ task.category }} •
+                {{ task.priority }}
+              </p>
+
+              <p>
+                Due: {{ task.dueDate | date:'MMM d, y, h:mm a' }}
+              </p>
+
+              @if (task.completed) {
+                <ion-badge color="success">
+                  Completed
+                </ion-badge>
+              } @else {
+                <ion-badge color="warning">
+                  Pending
+                </ion-badge>
+              }
+
+            </ion-label>
+
+            <ion-button
+              slot="end"
+              fill="outline"
+              (click)="updateTask(task)">
+              Update
+            </ion-button>
+
+          </ion-item>
+
+          <ion-item-options side="end">
+
+            <ion-item-option
+              color="danger"
+              (click)="deleteTask(task.id)">
+              Delete
+            </ion-item-option>
+
+          </ion-item-options>
+
+        </ion-item-sliding>
+
+      }
+
+    </ion-list>
+
+  } @else {
+
+    <div style="text-align: center; margin-top: 30px;">
+      <p>No tasks found.</p>
+    </div>
+
+  }
+
+</ion-content>
+
+<!-- Edit Task Modal -->
+<ion-modal [isOpen]="showEditModal">
+
+  <ng-template>
+
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Edit Task</ion-title>
+
+        <ion-buttons slot="end">
+          <ion-button (click)="showEditModal = false">
+            Cancel
+          </ion-button>
+        </ion-buttons>
+
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+
+      <!-- Task Title -->
+      <ion-item>
+        <ion-input
+          label="Task Title"
+          labelPlacement="stacked"
+          placeholder="Enter task title"
+          [(ngModel)]="editingTask.title">
+        </ion-input>
+      </ion-item>
+
+      <!-- Description -->
+      <ion-item>
+        <ion-textarea
+          label="Description"
+          labelPlacement="stacked"
+          placeholder="Enter task details"
+          [(ngModel)]="editingTask.description">
+        </ion-textarea>
+      </ion-item>
+
+      <!-- Category -->
+      <ion-item>
+        <ion-select
+          label="Category"
+          labelPlacement="stacked"
+          [(ngModel)]="editingTask.category">
+
+          <ion-select-option value="School">
+            School
+          </ion-select-option>
+
+          <ion-select-option value="Personal">
+            Personal
+          </ion-select-option>
+
+          <ion-select-option value="Work">
+            Work
+          </ion-select-option>
+
+          <ion-select-option value="Other">
+            Other
+          </ion-select-option>
+
+        </ion-select>
+      </ion-item>
+
+      <!-- Due Date and Time -->
+      <ion-item>
+        <ion-label>Due Date & Time</ion-label>
+
+        <ion-datetime-button
+          datetime="editDueDatePicker">
+        </ion-datetime-button>
+      </ion-item>
+
+      <ion-modal [keepContentsMounted]="true">
+
+        <ng-template>
+
+          <ion-datetime
+            id="editDueDatePicker"
+            presentation="date-time"
+            [(ngModel)]="editingTask.dueDate">
+          </ion-datetime>
+
+        </ng-template>
+
+      </ion-modal>
+
+      <!-- Priority -->
+      <ion-item>
+        <ion-select
+          label="Priority"
+          labelPlacement="stacked"
+          [(ngModel)]="editingTask.priority">
+
+          <ion-select-option value="Low">
+            Low
+          </ion-select-option>
+
+          <ion-select-option value="Medium">
+            Medium
+          </ion-select-option>
+
+          <ion-select-option value="High">
+            High
+          </ion-select-option>
+
+        </ion-select>
+      </ion-item>
+
+      <!-- Status -->
+      <ion-item>
+        <ion-label>
+          Completed
+        </ion-label>
+
+        <ion-toggle
+          [(ngModel)]="editingTask.completed">
+        </ion-toggle>
+      </ion-item>
+
+      <!-- Save -->
+      <ion-button
+        expand="block"
+        class="ion-margin-top"
+        (click)="saveUpdatedTask()">
+
+        Save Changes
+
+      </ion-button>
+
+    </ion-content>
+
+  </ng-template>
+
+</ion-modal>

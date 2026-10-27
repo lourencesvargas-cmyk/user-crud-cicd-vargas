@@ -1,0 +1,97 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>TASK TRACKER</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Task Title -->
+  <ion-item>
+    <ion-input
+      label="Task Title"
+      labelPlacement="stacked"
+      placeholder="Enter task title"
+      [(ngModel)]="newTask.title">
+    </ion-input>
+  </ion-item>
+
+  <!-- Description -->
+  <ion-item>
+    <ion-textarea
+      label="Description"
+      labelPlacement="stacked"
+      placeholder="Enter task details"
+      [(ngModel)]="newTask.description">
+    </ion-textarea>
+  </ion-item>
+
+  <!-- Category -->
+  <ion-item>
+    <ion-select
+      label="Category"
+      labelPlacement="stacked"
+      [(ngModel)]="newTask.category">
+      <ion-select-option value="School">School</ion-select-option>
+      <ion-select-option value="Personal">Personal</ion-select-option>
+      <ion-select-option value="Work">Work</ion-select-option>
+      <ion-select-option value="Other">Other</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <!-- Due Date -->
+  <ion-item>
+    <ion-label>Due Date</ion-label>
+    <ion-datetime-button datetime="dueDate"></ion-datetime-button>
+  </ion-item>
+
+  <ion-modal [keepContentsMounted]="true">
+    <ng-template>
+      <ion-datetime
+       id="dueDate"
+       presentation="date-time"
+       [(ngModel)]="newTask.dueDate">
+      </ion-datetime>
+    </ng-template>
+  </ion-modal>
+
+  <!-- Priority -->
+  <ion-item>
+    <ion-select
+      label="Priority"
+      labelPlacement="stacked"
+      [(ngModel)]="newTask.priority">
+      <ion-select-option value="Low">Low</ion-select-option>
+      <ion-select-option value="Medium">Medium</ion-select-option>
+      <ion-select-option value="High">High</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <!-- Completed -->
+  <ion-item>
+    <ion-label>Completed</ion-label>
+    <ion-toggle [(ngModel)]="newTask.completed"></ion-toggle>
+  </ion-item>
+
+  <!-- Add Button -->
+  <ion-button
+    expand="block"
+    class="ion-margin-top"
+    (click)="addTask()">
+    Add Task
+  </ion-button>
+
+  <ion-loading
+  [isOpen]="isSaving"
+  message="Saving task..."
+  (didDismiss)="isSaving = false">
+</ion-loading>
+
+<ion-toast
+  [isOpen]="showToast"
+  message="Task added successfully!"
+  duration="2000"
+  (didDismiss)="showToast = false">
+</ion-toast>
+
+</ion-content>

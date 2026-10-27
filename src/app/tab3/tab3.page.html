@@ -1,0 +1,120 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Dashboard</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Welcome -->
+  <ion-card>
+    <ion-card-content>
+
+      <ion-item lines="none">
+
+        <ion-avatar slot="start">
+          <div style="font-size: 28px;">
+            📋
+          </div>
+        </ion-avatar>
+
+        <ion-label>
+          <h2>My Task Dashboard</h2>
+          <p>Track your tasks and progress</p>
+        </ion-label>
+
+      </ion-item>
+
+    </ion-card-content>
+  </ion-card>
+
+
+  <!-- Total Tasks -->
+  <ion-card>
+    <ion-card-content>
+
+      <ion-item lines="none">
+
+        <ion-label>
+          <h2>Total Tasks</h2>
+          <p>All tasks in your list</p>
+        </ion-label>
+
+        <ion-badge color="primary" slot="end">
+          {{ totalTasks }}
+        </ion-badge>
+
+      </ion-item>
+
+    </ion-card-content>
+  </ion-card>
+
+
+  <!-- Pending Tasks -->
+  <ion-card>
+    <ion-card-content>
+
+      <ion-item lines="none">
+
+        <ion-label>
+          <h2>Pending Tasks</h2>
+          <p>Tasks that still need to be done</p>
+        </ion-label>
+
+        <ion-badge color="warning" slot="end">
+          {{ pendingTasks }}
+        </ion-badge>
+
+      </ion-item>
+
+    </ion-card-content>
+  </ion-card>
+
+
+  <!-- Completed Tasks -->
+  <ion-card>
+    <ion-card-content>
+
+      <ion-item lines="none">
+
+        <ion-label>
+          <h2>Completed Tasks</h2>
+          <p>Tasks that are already finished</p>
+        </ion-label>
+
+        <ion-badge color="success" slot="end">
+          {{ completedTasks }}
+        </ion-badge>
+
+      </ion-item>
+
+    </ion-card-content>
+  </ion-card>
+
+
+  <!-- Progress -->
+  <ion-card>
+
+    <ion-card-header>
+      <ion-card-title>Completion Progress</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <p>
+        {{ completedTasks }} of {{ totalTasks }} tasks completed
+      </p>
+
+      <ion-progress-bar
+        [value]="completionRate">
+      </ion-progress-bar>
+
+      <p style="text-align: center; margin-top: 10px;">
+        {{ completionRate * 100 | number:'1.0-0' }}%
+      </p>
+
+    </ion-card-content>
+
+  </ion-card>
+
+</ion-content>
