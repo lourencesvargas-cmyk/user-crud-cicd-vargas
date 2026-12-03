@@ -5,12 +5,12 @@
 export const environment = {
   production: false,
   firebaseConfig: {
-    apiKey: "AIzaSyDiGuhDLMRAoxd0ogDe9tE6F03uWEnvl3w",
-    authDomain: "user-crud-madrigal.firebaseapp.com",
-    projectId: "user-crud-madrigal",
-    storageBucket: "user-crud-madrigal.firebasestorage.app",
-   messagingSenderId: "944656475310",
-   appId: "1:944656475310:web:ca750b0d7f72191583f93f"
+    apiKey: "AIzaSyAe_A5VXG5OhBVLfjDAGpCzQeZMTZm1O58",
+    authDomain: "crud-vargas.firebaseapp.com",
+    projectId: "crud-vargas",
+    storageBucket: "crud-vargas.firebasestorage.app",
+   messagingSenderId: "244520291378",
+   appId: "1:244520291378:web:29402d727bee5b6347c02b"
   }
 };
 
