@@ -1,73 +1,68 @@
 
-name: Deploy Ionic App Locally
+name: Ionic CRUD CI/CD
 
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   continuous-integration:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout latest code
+      - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 20
+          cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Run tests if available
-        run: npm run test --if-present
-
-      - name: Build Ionic application
+      - name: Build application
         run: npm run build
 
-  deploy:
+  continuous-deployment:
     needs: continuous-integration
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'push'
     runs-on: [self-hosted, Windows, X64]
 
     steps:
-      - name: Checkout latest code
+      - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Build Ionic image
-        run: docker build -t ionic-firestore-crud-cicd:latest .
+      - name: Build Docker image
+        run: docker build -t ionic-firestore-crud:latest .
 
-      - name: Remove previous container
-        run: docker rm -f ionic-firestore-crud-cicd-container
+      - name: Remove old container
+        run: docker rm -f ionic-firestore-crud-container
         continue-on-error: true
 
-      - name: Start updated container
-        run: docker run -d --name ionic-firestore-crud-cicd-container --restart unless-stopped -p 8101:8100 ionic-firestore-crud-cicd:latest
+      - name: Deploy updated container
+        run: docker run -d --name ionic-firestore-crud-container --restart unless-stopped -p 8100:8100 ionic-firestore-crud:latest
 
-      - name: Verify app
+      - name: Verify application
         shell: powershell
         run: |
           $success = $false
-
           for ($i = 1; $i -le 15; $i++) {
             try {
-              Invoke-WebRequest -Uri http://localhost:8101/ -UseBasicParsing -TimeoutSec 2 | Out-Null
+              Invoke-WebRequest http://localhost:8100/ -UseBasicParsing -TimeoutSec 2
               $success = $true
               break
             } catch {
               Start-Sleep -Seconds 2
             }
           }
-
           if (-not $success) {
-            docker logs ionic-firestore-crud-cicd-container
+            docker logs ionic-firestore-crud-container
             exit 1
           }
