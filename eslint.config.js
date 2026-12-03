@@ -22,7 +22,7 @@ module.exports = tseslint.config(
         "error",
         { type: "attribute", prefix: "app", style: "camelCase" },
       ],
-    },
+    }, 
   },
   {
     files: ["**/*.html"],
